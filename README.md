@@ -1,0 +1,34 @@
+# Nordic for Obsidian
+
+Second adapter for the Nordic local notebook. The vault format is shared with `nordic.el` (Emacs): `manifest.json`, BibTeX, Markdown notes, Git review blocks and a local parsed-article cache. No data leaves the vault unless a paid server command is used.
+
+## Install
+
+1. Copy `main.js`, `manifest.json`, `styles.css` and `core.js` into
+   `<your vault>/.obsidian/plugins/nordic-obsidian/`.
+2. Enable the plugin in Obsidian → Community plugins.
+3. Set the API base URL and your `nk_live_*` token in the plugin settings.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| New study project | Creates `nordic/projects/<slug>/` with notes, BibTeX, draft and reviews |
+| Search literature (paid) | Calls `/api/parser/search`, saves results and BibTeX locally |
+| Prepare publication | Packages the study into `/api/jobs`, polls and writes the `.tex` result |
+| Add PI review note | Inserts a review block that is stripped from the published draft |
+| Team sync (Git) | `git pull --rebase` + `git push` in the study folder (desktop only) |
+
+## Notes
+
+- Obsidian uses Markdown; Emacs uses Org. Both map to the same manifest and BibTeX layout.
+- The confidential flag in `manifest.json` is honoured by the server-side publish payload rules.
+- The plugin has no third-party dependencies and uses the built-in `fetch`.
+
+## Tests
+
+```bash
+node test/core.test.js
+```
+
+Pure-format tests only; no network and no Obsidian runtime required.
