@@ -18,6 +18,10 @@ Second adapter for the Nordic local notebook. The vault format is shared with `n
 | Prepare publication | Packages the study into `/api/jobs`, polls and writes the `.tex` result |
 | Add PI review note | Inserts a review block that is stripped from the published draft |
 | Team sync (Git) | `git pull --rebase` + `git push` in the study folder (desktop only) |
+| Open billing page | Requests a Stripe Checkout URL and opens it in the browser |
+| Show cached sources | Lists locally saved parsed sources for the current study |
+
+Paid commands check `/api/me/entitlements` first. A study with `confidential: true` in its manifest cannot be published to the cloud.
 
 ## Notes
 

@@ -95,9 +95,28 @@
     return String(base || 'https://www.nordiclab.app').replace(/\/+$/, '') + path;
   }
 
+  function isConfidential(manifest) {
+    return Boolean(manifest && manifest.confidential);
+  }
+
+  function moduleActive(entitlements, module) {
+    const modules = entitlements && entitlements.modules;
+    return Boolean(modules && modules[module] && modules[module].active);
+  }
+
+  function resultFileName(jobId, format) {
+    const ext = String(format || 'tex') === 'tex' ? 'tex' : String(format || 'tex');
+    return `result-${String(jobId).replace(/[^a-zA-Z0-9_-]/g, '')}.${ext}`;
+  }
+
+  function sourcesFolder(vaultRoot, slug) {
+    return join(projectPath(vaultRoot, slug), 'sources');
+  }
+
   return {
     join, slugify, projectPath, manifestPath, initialFiles, parseManifest,
     serializeManifest, stripReviews, reviewBlock, cacheKey, bibtexFor,
-    buildJobPayload, apiUrl,
+    buildJobPayload, apiUrl, isConfidential, moduleActive, resultFileName,
+    sourcesFolder,
   };
 });

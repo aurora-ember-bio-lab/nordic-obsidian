@@ -99,8 +99,9 @@ class NordicPlugin extends obsidian.Plugin {
 
     this.addCommand({
       id: 'search-literature', name: 'Search literature (paid)',
-      callback: () => {
+      callback: async () => {
         if (!this.settings.token) return new obsidian.Notice('Set your Nordic token in settings');
+        if (!await this.ensureEntitlement('search')) return;
         this.prompt('Search query', '', async (query) => {
           if (!query) return;
           const response = await this.api('/api/parser/search', 'POST', { q: query, limit: 10 });
@@ -126,6 +127,10 @@ class NordicPlugin extends obsidian.Plugin {
         if (!slug) return new obsidian.Notice('Open a study note first');
         const root = core.join(this.settings.vaultFolder, 'projects', slug);
         const manifest = core.parseManifest(await this.readFile(core.join(root, 'manifest.json')));
+        if (core.isConfidential(manifest)) {
+          return new obsidian.Notice('This study is confidential; cloud publication is blocked');
+        }
+        if (!await this.ensureEntitlement('publish')) return;
         const draft = await this.readFile(core.join(root, 'draft', 'manuscript.md'));
         const bib = await this.readFile(core.join(root, 'library.bib'));
         const response = await this.api('/api/jobs', 'POST',
@@ -137,7 +142,7 @@ class NordicPlugin extends obsidian.Plugin {
           await new Promise((resolve) => setTimeout(resolve, 5000));
           const status = await this.api('/api/jobs/' + encodeURIComponent(id), 'GET');
           if (status && status.status === 'done') {
-            await this.writeFile(core.join(root, 'draft', 'result-' + id + '.tex'), status.result || '');
+            await this.writeFile(core.join(root, 'draft', core.resultFileName(id, status.format)), status.result || '');
             new obsidian.Notice('Nordic: publication ready');
             return;
           }
@@ -179,6 +184,40 @@ class NordicPlugin extends obsidian.Plugin {
         }
       },
     });
+
+    this.addCommand({
+      id: 'billing', name: 'Open billing page',
+      callback: async () => {
+        const response = await this.api('/api/billing/checkout', 'POST', { module: 'search' });
+        if (response && response.url) window.open(response.url, '_blank');
+        else new obsidian.Notice('Could not open billing: ' + (response && response.error || 'no response'));
+      },
+    });
+
+    this.addCommand({
+      id: 'show-cache', name: 'Show cached sources',
+      callback: async () => {
+        const slug = this.currentSlug();
+        if (!slug) return new obsidian.Notice('Open a study note first');
+        const folder = core.sourcesFolder(this.settings.vaultFolder, slug);
+        try {
+          const listing = await this.app.vault.adapter.list(folder);
+          const names = (listing.files || []).map((path) => path.split('/').pop());
+          new obsidian.Notice(names.length ? 'Cached: ' + names.join(', ') : 'No cached sources yet');
+        } catch (error) {
+          new obsidian.Notice('No cache folder yet');
+        }
+      },
+    });
+  }
+
+  async ensureEntitlement(module) {
+    const response = await this.api('/api/me/entitlements', 'GET');
+    if (!response || !core.moduleActive(response, module)) {
+      new obsidian.Notice(`Nordic: ${module} module is not active. Use "Open billing page".`);
+      return false;
+    }
+    return true;
   }
 
   prompt(title, initial, onSubmit) {

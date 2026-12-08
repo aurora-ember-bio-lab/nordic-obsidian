@@ -32,4 +32,11 @@ assert.ok(!payload.draft.includes('Secret note'));
 
 assert.equal(core.apiUrl('https://example.org/', '/api/jobs'), 'https://example.org/api/jobs');
 
-console.log('Nordic Obsidian core tests: 9 assertions OK');
+assert.equal(core.isConfidential({ confidential: true }), true);
+assert.equal(core.isConfidential(manifest), false);
+assert.equal(core.moduleActive({ modules: { search: { active: true } } }, 'search'), true);
+assert.equal(core.moduleActive({ modules: { search: { active: false } } }, 'search'), false);
+assert.equal(core.resultFileName('job-42', 'tex'), 'result-job-42.tex');
+assert.equal(core.sourcesFolder('/vault/nordic', 'qa'), '/vault/nordic/projects/qa/sources');
+
+console.log('Nordic Obsidian core tests: 15 assertions OK');
