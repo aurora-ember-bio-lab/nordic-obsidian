@@ -1,0 +1,10 @@
+{
+  "id": "nordic-obsidian",
+  "name": "Nordic Local Notebook",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Local-first research notebook adapter for NordicLab.",
+  "author": "Nano / NordicLab",
+  "authorUrl": "https://github.com/aurora-ember-bio-lab",
+  "isDesktopOnly": false
+}

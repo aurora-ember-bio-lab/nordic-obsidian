@@ -1,0 +1,5 @@
+.nordic-review {
+  border-left: 2px solid var(--interactive-accent);
+  padding-left: 8px;
+  color: var(--text-muted);
+}
