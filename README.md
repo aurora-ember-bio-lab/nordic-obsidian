@@ -32,3 +32,7 @@ node test/core.test.js
 ```
 
 Pure-format tests only; no network and no Obsidian runtime required.
+
+## Author and licence
+
+Aurora Ember Cyber Bio Lab. Licensed under the MIT License — see `LICENSE`.
