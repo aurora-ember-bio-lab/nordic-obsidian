@@ -186,12 +186,13 @@ class NordicPlugin extends obsidian.Plugin {
     });
 
     this.addCommand({
-      id: 'billing', name: 'Open billing page',
-      callback: async () => {
-        const response = await this.api('/api/billing/checkout', 'POST', { module: 'search' });
+      id: 'billing', name: 'Buy article pack',
+      callback: () => this.prompt('Article pack', 'articles-20', async (pack) => {
+        if (!pack) return;
+        const response = await this.api('/api/create-topup-session', 'POST', { packId: pack });
         if (response && response.url) window.open(response.url, '_blank');
         else new obsidian.Notice('Could not open billing: ' + (response && response.error || 'no response'));
-      },
+      }),
     });
 
     this.addCommand({

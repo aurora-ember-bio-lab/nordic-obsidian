@@ -20,6 +20,9 @@ Second adapter for the Nordic local notebook. The vault format is shared with `n
 | Team sync (Git) | `git pull --rebase` + `git push` in the study folder (desktop only) |
 | Open billing page | Requests a Stripe Checkout URL and opens it in the browser |
 | Show cached sources | Lists locally saved parsed sources for the current study |
+| Buy article pack | Opens Stripe Checkout for 20, 50 or 100 articles; credits are granted by the webhook |
+
+Paid: uncached topic search and full-text retrieval (1 credit each). Free: cache hits and local notebook import.
 
 Paid commands check `/api/me/entitlements` first. A study with `confidential: true` in its manifest cannot be published to the cloud.
 
