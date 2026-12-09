@@ -24,7 +24,7 @@ Second adapter for the Nordic local notebook. The vault format is shared with `n
 | New note from free template | Creates a note from one of 10 bundled free templates |
 | Buy and import premium template | Imports an updated premium template from nordiclab.app (1 credit) |
 
-Hybrid model: 10 free templates are bundled with no updates; 24 premium templates are hosted on nordiclab.app, updated, and charged one credit on first import.; credits are granted by the webhook |
+Hybrid model: 20 free templates are bundled with no updates; 200 premium templates are hosted on nordiclab.app, updated, and charged one credit on first import.; credits are granted by the webhook |
 
 Paid: uncached topic search and full-text retrieval (1 credit each). Free: cache hits and local notebook import.
 
