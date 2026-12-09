@@ -196,6 +196,31 @@ class NordicPlugin extends obsidian.Plugin {
     });
 
     this.addCommand({
+      id: 'template-new', name: 'New note from free template',
+      callback: () => this.prompt('Free template id', 'ieee-paper', async (id) => {
+        if (!id) return;
+        const template = core.freeTemplates().find((t) => t.id === id || t.name === id);
+        if (!template) return new obsidian.Notice('Unknown free template: ' + id);
+        const path = core.join(this.settings.vaultFolder, 'projects', 'notes', core.cacheKey(id) + '.md');
+        await this.writeFile(path, template.body);
+        new obsidian.Notice('Created ' + path + ' (free, no updates)');
+      }),
+    });
+
+    this.addCommand({
+      id: 'template-buy', name: 'Buy and import premium template',
+      callback: () => this.prompt('Premium template id', 'nature-submission', async (id) => {
+        if (!id) return;
+        if (!token()) return new obsidian.Notice('Set nordic.token in settings');
+        const response = await this.api('GET', '/api/template-store/' + encodeURIComponent(id) + '/download');
+        if (!response || !response.body) return new obsidian.Notice('Purchase failed');
+        const path = core.join(this.settings.vaultFolder, 'projects', 'notes', core.cacheKey(id) + '.md');
+        await this.writeFile(path, response.body);
+        new obsidian.Notice('Imported ' + path + (response.charged ? ' (1 credit)' : ' (already owned)'));
+      }),
+    });
+
+    this.addCommand({
       id: 'show-cache', name: 'Show cached sources',
       callback: async () => {
         const slug = this.currentSlug();

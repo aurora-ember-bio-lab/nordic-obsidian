@@ -20,7 +20,11 @@ Second adapter for the Nordic local notebook. The vault format is shared with `n
 | Team sync (Git) | `git pull --rebase` + `git push` in the study folder (desktop only) |
 | Open billing page | Requests a Stripe Checkout URL and opens it in the browser |
 | Show cached sources | Lists locally saved parsed sources for the current study |
-| Buy article pack | Opens Stripe Checkout for 20, 50 or 100 articles; credits are granted by the webhook |
+| Buy article pack | Opens Stripe Checkout for 20, 50 or 100 articles |
+| New note from free template | Creates a note from one of 10 bundled free templates |
+| Buy and import premium template | Imports an updated premium template from nordiclab.app (1 credit) |
+
+Hybrid model: 10 free templates are bundled with no updates; 24 premium templates are hosted on nordiclab.app, updated, and charged one credit on first import.; credits are granted by the webhook |
 
 Paid: uncached topic search and full-text retrieval (1 credit each). Free: cache hits and local notebook import.
 

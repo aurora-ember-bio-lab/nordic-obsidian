@@ -113,10 +113,25 @@
     return join(projectPath(vaultRoot, slug), 'sources');
   }
 
+
+  let templateFs = null, templatePath = null;
+  try { templateFs = require('fs'); templatePath = require('path'); } catch (e) { /* browser build */ }
+
+  function templateCatalog() {
+    if (!templateFs || !templatePath) return { free: [], locked: [] };
+    try {
+      const file = templatePath.join(__dirname, 'templates', 'core.json');
+      return JSON.parse(templateFs.readFileSync(file, 'utf8'));
+    } catch (e) { return { free: [], locked: [] }; }
+  }
+
+  function freeTemplates() { return templateCatalog().free || []; }
+  function premiumTemplates() { return templateCatalog().locked || []; }
+
   return {
     join, slugify, projectPath, manifestPath, initialFiles, parseManifest,
     serializeManifest, stripReviews, reviewBlock, cacheKey, bibtexFor,
     buildJobPayload, apiUrl, isConfidential, moduleActive, resultFileName,
-    sourcesFolder,
+    sourcesFolder, templateCatalog, freeTemplates, premiumTemplates,
   };
 });
